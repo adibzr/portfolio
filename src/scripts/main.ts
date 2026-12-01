@@ -29,6 +29,7 @@ function setupForm() {
       return;
     }
     delete data.botcheck;
+    delete data["cf-turnstile-response"];
     data.access_key = form.dataset.key;
     data.subject = `${form.dataset.subject}: ${String(data.name ?? "")}`;
     data.from_name = "adibraed.dev";
