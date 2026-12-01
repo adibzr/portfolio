@@ -32,6 +32,8 @@ export type Extra = {
     send: string;
     sending: string;
     ok: string;
+    okTitle: string;
+    again: string;
     fail: string;
     subject: string;
   };
@@ -78,7 +80,9 @@ export const extra: Record<Lang, Extra> = {
       message: "What do you need?",
       send: "Send message",
       sending: "Sending",
-      ok: "Sent. I'll reply to your email.",
+      ok: "I got it and I'll reply to your email within a day.",
+      okTitle: "Message sent",
+      again: "Send another",
       fail: "It didn't send. Try again or write to me on WhatsApp.",
       subject: "Portfolio contact",
     },
@@ -135,7 +139,9 @@ export const extra: Record<Lang, Extra> = {
       message: "¿Qué necesitás?",
       send: "Enviar mensaje",
       sending: "Enviando",
-      ok: "Enviado. Te respondo a tu email.",
+      ok: "Me llegó y te respondo a tu email en el día.",
+      okTitle: "Mensaje enviado",
+      again: "Enviar otro",
       fail: "No se envió. Probá de nuevo o escribime por WhatsApp.",
       subject: "Contacto desde el portfolio",
     },

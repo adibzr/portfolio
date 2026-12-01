@@ -2135,3 +2135,92 @@ html:not(.js-reveal) .stretch {
   max-width: 220px;
   margin: 0 10px 0 6px;
 }
+
+.cform-fields {
+  display: grid;
+  gap: 16px;
+}
+
+.cform-fields[hidden],
+.cform-done[hidden] {
+  display: none;
+}
+
+.cform.sent {
+  align-content: center;
+  border-color: color-mix(in srgb, var(--ok) 60%, transparent);
+  transition: border-color 0.6s var(--ease);
+}
+
+.cform-done {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px 8px;
+  text-align: center;
+}
+
+.cform-done h3 {
+  margin-top: 8px;
+  font-size: 28px;
+  animation: rise 0.6s var(--ease) 0.75s both;
+}
+
+.cform-done p {
+  max-width: 30ch;
+  color: color-mix(in srgb, var(--bg) 72%, transparent);
+  animation: rise 0.6s var(--ease) 0.9s both;
+}
+
+.cform-done .btn {
+  margin-top: 12px;
+  animation: rise 0.6s var(--ease) 1.05s both;
+}
+
+.tick {
+  width: 88px;
+  height: 88px;
+  animation: tickpop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.tick circle {
+  fill: color-mix(in srgb, var(--ok) 14%, transparent);
+  stroke: var(--ok);
+  stroke-width: 3;
+  stroke-dasharray: 202;
+  stroke-dashoffset: 202;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: tickdraw 0.6s var(--ease) 0.1s forwards;
+}
+
+.tick path {
+  fill: none;
+  stroke: var(--ok);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 44;
+  stroke-dashoffset: 44;
+  animation: tickdraw 0.35s var(--ease) 0.6s forwards;
+}
+
+@keyframes tickdraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes tickpop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tick circle,
+  .tick path {
+    stroke-dashoffset: 0;
+  }
+}

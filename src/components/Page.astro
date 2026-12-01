@@ -361,6 +361,7 @@ const stackGroups = t.stack.map((g, i) => ({ ...g, slugs: stackBrands[i]?.slugs 
           </div>
           {config.web3formsKey && (
             <form class="cform reveal" id="cform" data-key={config.web3formsKey} data-subject={x.form.subject} novalidate>
+              <div class="cform-fields">
               <h3>{x.form.title}</h3>
               <div class="cform-row">
                 <label>
@@ -388,7 +389,17 @@ const stackGroups = t.stack.map((g, i) => ({ ...g, slugs: stackBrands[i]?.slugs 
                 <button class="btn cform-send" type="submit" data-sending={x.form.sending}>
                   <Fragment set:html={ui("Send", 16)} /><span>{x.form.send}</span>
                 </button>
-                <p class="cform-status" role="status" aria-live="polite" data-ok={x.form.ok} data-fail={x.form.fail}></p>
+                <p class="cform-status" role="status" aria-live="polite" data-fail={x.form.fail}></p>
+              </div>
+              </div>
+              <div class="cform-done" role="status" aria-live="polite" hidden>
+                <svg class="tick" viewBox="0 0 72 72" aria-hidden="true">
+                  <circle cx="36" cy="36" r="32" />
+                  <path d="M22 37.5l9.5 9.5L51 27" />
+                </svg>
+                <h3>{x.form.okTitle}</h3>
+                <p>{x.form.ok}</p>
+                <button class="btn cform-again" type="button">{x.form.again}</button>
               </div>
             </form>
           )}

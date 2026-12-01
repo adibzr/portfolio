@@ -18,6 +18,15 @@ function setupForm() {
   const label = btn?.querySelector("span");
   const status = form.querySelector<HTMLElement>(".cform-status");
   const idle = label?.textContent ?? "";
+  const fields = form.querySelector<HTMLElement>(".cform-fields");
+  const done = form.querySelector<HTMLElement>(".cform-done");
+  form.querySelector(".cform-again")?.addEventListener("click", () => {
+    if (!fields || !done) return;
+    done.hidden = true;
+    fields.hidden = false;
+    form.classList.remove("sent");
+    form.querySelector<HTMLInputElement>("input[name=name]")?.focus();
+  });
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!form.reportValidity() || !btn || !status) return;
@@ -30,6 +39,7 @@ function setupForm() {
     }
     delete data.botcheck;
     delete data["cf-turnstile-response"];
+    if (!data.company) delete data.company;
     data.access_key = form.dataset.key;
     data.subject = `${form.dataset.subject}: ${String(data.name ?? "")}`;
     data.from_name = "adibraed.dev";
@@ -46,8 +56,13 @@ function setupForm() {
       const json = (await res.json()) as { success?: boolean };
       if (!res.ok || !json.success) throw new Error("rejected");
       form.reset();
-      status.textContent = status.dataset.ok ?? "";
-      status.classList.add("ok");
+      if (fields && done) {
+        form.style.minHeight = `${form.offsetHeight}px`;
+        fields.hidden = true;
+        done.hidden = false;
+        form.classList.add("sent");
+        done.querySelector<HTMLElement>(".cform-again")?.focus({ preventScroll: true });
+      }
     } catch {
       status.textContent = status.dataset.fail ?? "";
       status.classList.add("fail");
