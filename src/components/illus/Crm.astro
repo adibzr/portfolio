@@ -1,0 +1,48 @@
+---
+import BrandIcon from "../BrandIcon.astro";
+
+const channels = [
+  { slug: "whatsapp", y: 70 },
+  { slug: "instagram", y: 160 },
+  { slug: "messenger", y: 250 },
+];
+const rows = [0, 1, 2, 3, 4];
+const cols = [0, 1, 2];
+---
+
+<svg class="illus illus-crm" viewBox="0 0 400 320" aria-hidden="true">
+  {channels.map((c, i) => (
+    <>
+      <path class="wire" d={`M62,${c.y} C100,${c.y} 92,160 122,160`} />
+      <circle class="packet" r="4">
+        <animateMotion dur="1.8s" begin={`${i * 0.6}s`} repeatCount="indefinite" path={`M62,${c.y} C100,${c.y} 92,160 122,160`} />
+      </circle>
+      <g class="node">
+        <circle cx="40" cy={c.y} r="22" />
+        <BrandIcon slug={c.slug} x={29} y={c.y - 11} size={22} color="brand" />
+      </g>
+    </>
+  ))}
+  <g class="panel">
+    <rect x="122" y="40" width="116" height="240" rx="12" />
+    <text class="panel-title" x="136" y="64">inbox</text>
+    {rows.map((r) => (
+      <g class="inbox-row" style={`--i:${r}`}>
+        <rect x="132" y={78 + r * 40} width="96" height="32" rx="7" />
+        <circle cx="148" cy={94 + r * 40} r="7" />
+        <rect class="line" x="162" y={88 + r * 40} width="54" height="4" rx="2" />
+        <rect class="line short" x="162" y={97 + r * 40} width="34" height="4" rx="2" />
+      </g>
+    ))}
+  </g>
+  <g class="board">
+    {cols.map((c) => (
+      <rect class="col" x={252 + c * 48} y="40" width="42" height="240" rx="8" />
+    ))}
+    <rect class="card" x="256" y="56" width="34" height="26" rx="5" />
+    <rect class="card" x="256" y="90" width="34" height="26" rx="5" />
+    <rect class="card" x="304" y="56" width="34" height="26" rx="5" />
+    <rect class="card" x="352" y="56" width="34" height="26" rx="5" />
+    <rect class="card card-move" x="256" y="124" width="34" height="26" rx="5" />
+  </g>
+</svg>

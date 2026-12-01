@@ -1,0 +1,43 @@
+---
+import BrandIcon from "../BrandIcon.astro";
+
+const sites = [
+  { x: 14, y: 168, r: -8 },
+  { x: 92, y: 196, r: -3 },
+  { x: 170, y: 206, r: 0 },
+  { x: 248, y: 196, r: 3 },
+  { x: 326, y: 168, r: 8 },
+];
+---
+
+<svg class="illus illus-cms" viewBox="0 0 400 320" aria-hidden="true">
+  {sites.map((s, i) => (
+    <>
+      <path class="wire" d={`M200,92 C200,140 ${s.x + 30},130 ${s.x + 30},${s.y}`} />
+      <circle class="packet" r="4">
+        <animateMotion dur="2.6s" begin={`${i * 0.52}s`} repeatCount="indefinite" path={`M200,92 C200,140 ${s.x + 30},130 ${s.x + 30},${s.y}`} />
+      </circle>
+    </>
+  ))}
+  <g class="node cms-core">
+    <rect x="150" y="34" width="100" height="58" rx="12" />
+    <BrandIcon slug="payloadcms" x={162} y={51} size={24} />
+    <text class="panel-title" x="194" y="68">CMS</text>
+  </g>
+  {sites.map((s, i) => (
+    <g class="site" style={`--i:${i}`} transform={`rotate(${s.r} ${s.x + 30} ${s.y + 40})`}>
+      <rect class="site-frame" x={s.x} y={s.y} width="60" height="80" rx="6" />
+      <rect class="site-bar" x={s.x} y={s.y} width="60" height="12" rx="6" />
+      <circle class="site-dot" cx={s.x + 7} cy={s.y + 6} r="2" />
+      <circle class="site-dot" cx={s.x + 14} cy={s.y + 6} r="2" />
+      <rect class="line" x={s.x + 8} y={s.y + 22} width="44" height="14" rx="3" />
+      <rect class="line short" x={s.x + 8} y={s.y + 44} width="30" height="4" rx="2" />
+      <rect class="line short" x={s.x + 8} y={s.y + 54} width="38" height="4" rx="2" />
+      <rect class="site-btn" x={s.x + 8} y={s.y + 64} width="24" height="8" rx="4" />
+      <g class="site-check">
+        <circle cx={s.x + 56} cy={s.y + 4} r="9" />
+        <path d={`M${s.x + 52},${s.y + 4} l3,3 l5,-6`} />
+      </g>
+    </g>
+  ))}
+</svg>

@@ -1,0 +1,376 @@
+---
+import "../styles/global.css";
+import { copy, links, type Lang } from "../content";
+import { extra, marqueeBrands, stackBrands } from "../extra";
+import { ui } from "../icons";
+import BrandIcon from "./BrandIcon.astro";
+import Platform from "./illus/Platform.astro";
+import Crm from "./illus/Crm.astro";
+import Cms from "./illus/Cms.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const x = extra[lang];
+const canonical = new URL(lang === "en" ? "/" : "/es/", Astro.site).href;
+const alternate = new URL(lang === "en" ? "/es/" : "/", Astro.site).href;
+const pad = (n: number) => String(n + 1).padStart(2, "0");
+const illus = { platform: Platform, crm: Crm, cms: Cms } as const;
+const name = ["Adib", "Raed"];
+const stackGroups = t.stack.map((g, i) => ({ ...g, slugs: stackBrands[i]?.slugs ?? [] }));
+---
+
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang === "en" ? "es" : "en"} href={alternate} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/adib.webp", Astro.site).href} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="progress" aria-hidden="true"></div>
+    <a class="skip" href="#work">{t.nav.work}</a>
+
+    <header class="bar">
+      <a class="mark" href={lang === "en" ? "/" : "/es/"} aria-label="Adib Raed">
+        <span>A</span><span>R</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#ai">{x.ai.nav}</a>
+        <a href="#work">{t.nav.work}</a>
+        <a href="#services">{t.nav.services}</a>
+        <a href="#stack">{t.nav.stack}</a>
+        <a href="#about">{t.nav.about}</a>
+        <a class="nav-cta" href="#contact">{t.nav.contact}</a>
+      </nav>
+      <a class="lang" href={t.switchHref} hreflang={lang === "en" ? "es" : "en"}>
+        <Fragment set:html={ui("Languages", 16)} />{t.switchLabel}
+      </a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="kicker load" style="--d:0">
+              <span class="pulse" aria-hidden="true"></span>{t.available}
+            </p>
+            <h1 class="name" aria-label="Adib Raed">
+              {name.map((word, w) => (
+                <span class="word" aria-hidden="true">
+                  {word.split("").map((ch, i) => (
+                    <span class="ch" style={`--i:${w * 4 + i}`}>{ch}</span>
+                  ))}
+                </span>
+              ))}
+            </h1>
+            <p class="tagline load" style="--d:3">
+              {x.tagline.map((line, i) => (
+                <span class={i === 1 ? "hl" : undefined}>{line}</span>
+              ))}
+            </p>
+            <p class="lead load" style="--d:4">{t.lead}</p>
+            <div class="ctas load" style="--d:5">
+              <a class="btn btn-solid magnet" href="#work">
+                {t.ctaPrimary}<Fragment set:html={ui("ArrowUpRight", 18)} />
+              </a>
+              <a class="btn magnet" href="#contact">
+                <Fragment set:html={ui("Send", 16)} />{t.ctaSecondary}
+              </a>
+            </div>
+          </div>
+
+          <div class="stage load" style="--d:2" data-demo aria-label={x.demoNote}>
+            <div class="stage-top">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="rec"><span aria-hidden="true"></span>{x.demoLabel}</span>
+              <span class="stage-note">{x.demoNote}</span>
+            </div>
+            <div class="stage-body">
+              <div class="phone">
+                <div class="phone-head">
+                  <span class="avatar" aria-hidden="true">L</span>
+                  <span class="phone-who">
+                    <strong>{x.chatName}</strong>
+                    <small>{x.chatStatus}</small>
+                  </span>
+                  <BrandIcon slug="whatsapp" size={18} color="brand" class="phone-wa" />
+                </div>
+                <ol class="chat" data-chat>
+                  {x.chat.map((m, i) => (
+                    <li class={`msg msg-${m.from}`} data-step={i}>
+                      {m.from === "agent" && <span class="msg-tag"><Fragment set:html={ui("Sparkles", 12)} />AI</span>}
+                      {m.text}
+                    </li>
+                  ))}
+                  <li class="typing" data-typing aria-label={x.typing}><i></i><i></i><i></i></li>
+                </ol>
+              </div>
+
+              <div class="wire-h" aria-hidden="true"><i></i></div>
+
+              <div class="board" data-board>
+                <div class="board-cols">
+                  {x.columns.map((c) => (
+                    <div class="board-col"><span>{c}</span></div>
+                  ))}
+                </div>
+                <div class="lead-card" data-card>
+                  <div class="lead-card-head">
+                    <strong>{x.cardName}</strong>
+                    <BrandIcon slug="whatsapp" size={14} color="brand" />
+                  </div>
+                  {x.cardFields.map((f, i) => (
+                    <div class="field" data-field={i}>
+                      <span>{f.label}</span>
+                      <em>{f.value}</em>
+                    </div>
+                  ))}
+                </div>
+                <div class="toast" data-toast>
+                  <BrandIcon slug="meta" size={20} color="brand" />
+                  <span>
+                    <strong>{x.conversion}</strong>
+                    <small>{x.conversionSub}</small>
+                  </span>
+                  <Fragment set:html={ui("CircleCheck", 18)} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a class="scroll-hint" href="#numbers" aria-label={x.scroll}>
+          <span>{x.scroll}</span><i aria-hidden="true"></i>
+        </a>
+      </section>
+
+      <section class="marquee" aria-label={x.marquee}>
+        <p class="marquee-label">{x.marquee}</p>
+        <div class="marquee-track">
+          {[0, 1].map((dup) => (
+            <ul aria-hidden={dup === 1 ? "true" : undefined}>
+              {marqueeBrands.map((slug) => (
+                <li><BrandIcon slug={slug} size={30} /></li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </section>
+
+      <section id="numbers" class="stats" aria-label="Numbers">
+        {t.stats.map((s, i) => (
+          <div class="stat reveal" style={`--d:${i}`}>
+            <span class="stat-value" data-count={s.value}>{s.value}</span>
+            <span class="stat-label">{s.label}</span>
+          </div>
+        ))}
+      </section>
+
+      <section id="ai" class="ai-sec wrap">
+        <header class="section-head reveal">
+          <span class="idx">01 / {x.ai.nav}</span>
+          <h2 class="stretch">{x.ai.title}</h2>
+          <p class="section-intro">{x.ai.intro}</p>
+        </header>
+        <div class="services ai-grid">
+          {x.ai.items.map((s, i) => (
+            <article class="service reveal" style={`--d:${i % 3}`}>
+              <span class="service-icon"><Fragment set:html={ui(s.icon, 30)} /></span>
+              <span class="service-num">{pad(i)}</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="work" class="work">
+        <header class="section-head wrap reveal">
+          <span class="idx">02 / {t.nav.work}</span>
+          <h2 class="stretch">{t.workTitle}</h2>
+          <p class="section-intro">{t.workIntro}</p>
+        </header>
+
+        <ol class="cases wrap">
+          {t.cases.map((c, i) => {
+            const Illus = illus[c.id as keyof typeof illus];
+            return (
+              <li class={`case ${i % 2 ? "case-flip" : ""}`} id={c.id}>
+                <div class="case-art reveal tilt">
+                  <span class="case-num" aria-hidden="true">{pad(i)}</span>
+                  {Illus && <Illus />}
+                  <ul class="chips" aria-label="Stack">
+                    {c.stack.map((s) => <li>{s}</li>)}
+                  </ul>
+                </div>
+                <div class="case-body reveal">
+                  <p class="case-kind">{c.kind}</p>
+                  <h3>{c.title}</h3>
+                  <dl class="meta">
+                    {c.meta.map((m) => (
+                      <div>
+                        <dt>{m.label}</dt>
+                        <dd>{m.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p class="case-summary">{c.summary}</p>
+                  <ul class="points">
+                    {c.points.map((p) => (
+                      <li><Fragment set:html={ui("Zap", 16)} /><span>{p}</span></li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+
+        <div class="minor wrap">
+          {[
+            { title: t.openSourceTitle, items: t.openSource, icon: "Code" },
+            { title: t.earlierTitle, items: t.earlier, icon: "Terminal" },
+          ].map((block) => (
+            <div class="reveal">
+              <h3 class="minor-title"><Fragment set:html={ui(block.icon, 18)} />{block.title}</h3>
+              <ul class="minor-list">
+                {block.items.map((o) => (
+                  <li>
+                    <a href={o.href} target="_blank" rel="noopener noreferrer">
+                      <BrandIcon slug="github" size={18} />
+                      <span>{o.name}</span>
+                      <Fragment set:html={ui("ArrowUpRight", 18)} />
+                    </a>
+                    <p>{o.note}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="services" class="services-sec wrap">
+        <header class="section-head reveal">
+          <span class="idx">03 / {t.nav.services}</span>
+          <h2 class="stretch">{t.servicesTitle}</h2>
+          <p class="section-intro">{t.servicesIntro}</p>
+        </header>
+        <div class="services">
+          {t.services.map((s, i) => (
+            <article class="service reveal" style={`--d:${i}`}>
+              <span class="service-icon"><Fragment set:html={ui(x.serviceIcons[i] ?? "Zap", 30)} /></span>
+              <span class="service-num">{pad(i)}</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="stack" class="stack-sec">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <span class="idx">04 / {t.nav.stack}</span>
+            <h2 class="stretch">{t.stackTitle}</h2>
+            <p class="section-intro">{x.stackIntro}</p>
+          </header>
+          <div class="stack-grid">
+            {stackGroups.map((g) => (
+              <div class="stack-group reveal">
+                <h3>{g.group}</h3>
+                <ul>
+                  {g.slugs.map((slug) => (
+                    <li class="tile">
+                      <BrandIcon slug={slug} size={28} />
+                    </li>
+                  ))}
+                </ul>
+                <p>{g.items.join(" · ")}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="about wrap">
+        <div class="about-media reveal">
+          <div class="photo">
+            <img src="/adib.webp" width="720" height="942" alt="Adib Raed" loading="lazy" />
+          </div>
+        </div>
+        <div class="about-body">
+          <header class="section-head reveal">
+            <span class="idx">05 / {t.nav.about}</span>
+            <h2 class="stretch">{t.aboutTitle}</h2>
+          </header>
+          {t.about.map((p) => <p class="reveal">{p}</p>)}
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+<div class="wrap contact-inner">
+          <span class="idx reveal">06 / {t.nav.contact}</span>
+          <h2 class="stretch reveal">{t.contactTitle}</h2>
+          <p class="contact-body reveal">{t.contactBody}</p>
+          <div class="email-row reveal">
+            <a class="email magnet" id="email" data-u={links.email[0]} data-d={links.email[1]} href="#contact">
+              <noscript>{links.email[0]} [at] {links.email[1]}</noscript>
+            </a>
+            <button class="btn copy" type="button" id="copy" data-done={t.copied} hidden>
+              <Fragment set:html={ui("Copy", 16)} /><span>{t.emailLabel}</span>
+            </button>
+          </div>
+          <ul class="contact-links reveal">
+            <li>
+              <a class="pill magnet" href={links.linkedin} target="_blank" rel="noopener noreferrer">
+                <BrandIcon slug="linkedin" size={20} />LinkedIn
+              </a>
+            </li>
+            <li>
+              <a class="pill magnet" href={links.github} target="_blank" rel="noopener noreferrer">
+                <BrandIcon slug="github" size={20} />GitHub
+              </a>
+            </li>
+            <li>
+              <a class="pill magnet" href={links.cv[lang]} target="_blank" rel="noopener noreferrer">
+                <Fragment set:html={ui("FileText", 20)} />{t.cv}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-inner">
+        <span>© {new Date().getFullYear()} Adib Raed</span>
+        <span>{t.footer}</span>
+      </div>
+    </footer>
+
+    <script>
+      import "../scripts/main.ts";
+    </script>
+  </body>
+</html>

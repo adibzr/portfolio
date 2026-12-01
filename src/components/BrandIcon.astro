@@ -1,0 +1,31 @@
+---
+import { brand } from "../icons";
+
+interface Props {
+  slug: string;
+  x?: number;
+  y?: number;
+  size?: number;
+  color?: string;
+  class?: string;
+}
+
+const { slug, x, y, size = 24, color, class: cls } = Astro.props;
+const b = brand(slug);
+const fill = color === "brand" ? `#${b.hex}` : (color ?? "currentColor");
+---
+
+<svg
+  class={cls}
+  x={x}
+  y={y}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  role="img"
+  aria-label={b.title}
+  style={`--brand:#${b.hex}`}
+>
+  <title>{b.title}</title>
+  <path d={b.path} fill={fill}></path>
+</svg>
