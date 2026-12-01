@@ -21,6 +21,20 @@ export type Extra = {
   stackIntro: string;
   contactLoop: string;
   serviceIcons: string[];
+  wa: { label: string; text: string };
+  form: {
+    title: string;
+    name: string;
+    email: string;
+    company: string;
+    optional: string;
+    message: string;
+    send: string;
+    sending: string;
+    ok: string;
+    fail: string;
+    subject: string;
+  };
   ai: { nav: string; title: string; intro: string; items: { icon: string; title: string; body: string }[] };
 };
 
@@ -54,6 +68,20 @@ export const extra: Record<Lang, Extra> = {
     stackIntro: "Every tool on this list has shipped something that paying customers use today.",
     contactLoop: "Let's talk",
     serviceIcons: ["Bot", "Sparkles", "Workflow", "Rocket"],
+    wa: { label: "Chat on WhatsApp", text: "Hi Adib, I saw your portfolio and want to talk about a project." },
+    form: {
+      title: "Or send me the details",
+      name: "Name",
+      email: "Email",
+      company: "Company",
+      optional: "optional",
+      message: "What do you need?",
+      send: "Send message",
+      sending: "Sending",
+      ok: "Sent. I'll reply to your email.",
+      fail: "It didn't send. Try again or write to me on WhatsApp.",
+      subject: "Portfolio contact",
+    },
     ai: {
       nav: "AI",
       title: "AI inside the CRM",
@@ -97,6 +125,20 @@ export const extra: Record<Lang, Extra> = {
     stackIntro: "Cada herramienta de esta lista llevó a producción algo que hoy usan clientes que pagan.",
     contactLoop: "Hablemos",
     serviceIcons: ["Bot", "Sparkles", "Workflow", "Rocket"],
+    wa: { label: "Escribime por WhatsApp", text: "Hola Adib, vi tu portfolio y quiero hablar de un proyecto." },
+    form: {
+      title: "O mandame los detalles",
+      name: "Nombre",
+      email: "Email",
+      company: "Empresa",
+      optional: "opcional",
+      message: "¿Qué necesitás?",
+      send: "Enviar mensaje",
+      sending: "Enviando",
+      ok: "Enviado. Te respondo a tu email.",
+      fail: "No se envió. Probá de nuevo o escribime por WhatsApp.",
+      subject: "Contacto desde el portfolio",
+    },
     ai: {
       nav: "IA",
       title: "IA dentro del CRM",

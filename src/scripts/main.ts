@@ -2,13 +2,68 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = matchMedia("(pointer: fine)").matches;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+function setupLinks() {
+  document.querySelectorAll<HTMLAnchorElement>("a[data-o]").forEach((a) => {
+    const raw = a.dataset.o;
+    if (!raw) return;
+    a.href = atob(raw).split("").reverse().join("");
+    a.removeAttribute("data-o");
+  });
+}
+
+function setupForm() {
+  const form = document.getElementById("cform") as HTMLFormElement | null;
+  if (!form) return;
+  const btn = form.querySelector<HTMLButtonElement>(".cform-send");
+  const label = btn?.querySelector("span");
+  const status = form.querySelector<HTMLElement>(".cform-status");
+  const idle = label?.textContent ?? "";
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity() || !btn || !status) return;
+    const data = Object.fromEntries(new FormData(form).entries()) as Record<string, unknown>;
+    if (data.botcheck) return;
+    if (form.querySelector(".cf-turnstile") && !data["cf-turnstile-response"]) {
+      status.textContent = status.dataset.fail ?? "";
+      status.className = "cform-status fail";
+      return;
+    }
+    delete data.botcheck;
+    data.access_key = form.dataset.key;
+    data.subject = `${form.dataset.subject}: ${String(data.name ?? "")}`;
+    data.from_name = "adibraed.dev";
+    btn.disabled = true;
+    if (label) label.textContent = btn.dataset.sending ?? idle;
+    status.textContent = "";
+    status.className = "cform-status";
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data),
+      });
+      const json = (await res.json()) as { success?: boolean };
+      if (!res.ok || !json.success) throw new Error("rejected");
+      form.reset();
+      status.textContent = status.dataset.ok ?? "";
+      status.classList.add("ok");
+    } catch {
+      status.textContent = status.dataset.fail ?? "";
+      status.classList.add("fail");
+    } finally {
+      btn.disabled = false;
+      if (label) label.textContent = idle;
+      (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+    }
+  });
+}
+
 function setupEmail() {
   const el = document.getElementById("email") as HTMLAnchorElement | null;
   const btn = document.getElementById("copy") as HTMLButtonElement | null;
   if (!el) return;
-  const addr = `${el.dataset.u}@${el.dataset.d}`;
+  const addr = el.href.replace(/^mailto:/, "");
   el.textContent = addr;
-  el.href = `mailto:${addr}`;
   if (!btn || !navigator.clipboard) return;
   btn.hidden = false;
   const label = btn.querySelector("span");
@@ -279,7 +334,9 @@ function setupSmil() {
   document.querySelectorAll<SVGSVGElement>("svg.illus").forEach((s) => s.pauseAnimations());
 }
 
+setupLinks();
 setupEmail();
+setupForm();
 setupReveal();
 setupProgress();
 setupName();

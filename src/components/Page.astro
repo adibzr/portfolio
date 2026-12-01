@@ -3,6 +3,7 @@ import "../styles/global.css";
 import { copy, links, type Lang } from "../content";
 import { extra, marqueeBrands, stackBrands } from "../extra";
 import { ui } from "../icons";
+import { config, enc } from "../config";
 import BrandIcon from "./BrandIcon.astro";
 import Platform from "./illus/Platform.astro";
 import Crm from "./illus/Crm.astro";
@@ -330,37 +331,87 @@ const stackGroups = t.stack.map((g, i) => ({ ...g, slugs: stackBrands[i]?.slugs 
 
       <section id="contact" class="contact">
 <div class="wrap contact-inner">
+          <div class="contact-main">
           <span class="idx reveal">06 / {t.nav.contact}</span>
           <h2 class="stretch reveal">{t.contactTitle}</h2>
           <p class="contact-body reveal">{t.contactBody}</p>
           <div class="email-row reveal">
-            <a class="email magnet" id="email" data-u={links.email[0]} data-d={links.email[1]} href="#contact">
-              <noscript>{links.email[0]} [at] {links.email[1]}</noscript>
-            </a>
+            <a class="email magnet" id="email" data-o={enc(`mailto:${links.email[0]}@${links.email[1]}`)} href="#contact"></a>
             <button class="btn copy" type="button" id="copy" data-done={t.copied} hidden>
               <Fragment set:html={ui("Copy", 16)} /><span>{t.emailLabel}</span>
             </button>
           </div>
           <ul class="contact-links reveal">
             <li>
-              <a class="pill magnet" href={links.linkedin} target="_blank" rel="noopener noreferrer">
+              <a class="pill magnet" data-o={enc(links.linkedin)} href="#contact" target="_blank" rel="noopener noreferrer">
                 <BrandIcon slug="linkedin" size={20} />LinkedIn
               </a>
             </li>
             <li>
-              <a class="pill magnet" href={links.github} target="_blank" rel="noopener noreferrer">
+              <a class="pill magnet" data-o={enc(links.github)} href="#contact" target="_blank" rel="noopener noreferrer">
                 <BrandIcon slug="github" size={20} />GitHub
               </a>
             </li>
             <li>
-              <a class="pill magnet" href={links.cv[lang]} target="_blank" rel="noopener noreferrer">
+              <a class="pill magnet" data-o={enc(links.cv[lang])} href="#contact" target="_blank" rel="noopener noreferrer">
                 <Fragment set:html={ui("FileText", 20)} />{t.cv}
               </a>
             </li>
           </ul>
+          </div>
+          {config.web3formsKey && (
+            <form class="cform reveal" id="cform" data-key={config.web3formsKey} data-subject={x.form.subject} novalidate>
+              <h3>{x.form.title}</h3>
+              <div class="cform-row">
+                <label>
+                  <span>{x.form.name}</span>
+                  <input type="text" name="name" autocomplete="name" required maxlength="80" />
+                </label>
+                <label>
+                  <span>{x.form.email}</span>
+                  <input type="email" name="email" autocomplete="email" required maxlength="120" />
+                </label>
+              </div>
+              <label>
+                <span>{x.form.company} <small>{x.form.optional}</small></span>
+                <input type="text" name="company" autocomplete="organization" maxlength="100" />
+              </label>
+              <label>
+                <span>{x.form.message}</span>
+                <textarea name="message" rows="5" required maxlength="3000"></textarea>
+              </label>
+              <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              {config.turnstileSiteKey && (
+                <div class="cf-turnstile" data-sitekey={config.turnstileSiteKey} data-theme="auto" data-size="flexible"></div>
+              )}
+              <div class="cform-foot">
+                <button class="btn cform-send" type="submit" data-sending={x.form.sending}>
+                  <Fragment set:html={ui("Send", 16)} /><span>{x.form.send}</span>
+                </button>
+                <p class="cform-status" role="status" aria-live="polite" data-ok={x.form.ok} data-fail={x.form.fail}></p>
+              </div>
+            </form>
+          )}
         </div>
       </section>
     </main>
+
+    {config.whatsapp && (
+      <a
+        class="wa"
+        data-o={enc(`https://wa.me/${config.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(x.wa.text)}`)}
+        href="#contact"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={x.wa.label}
+      >
+        <span>{x.wa.label}</span>
+        <BrandIcon slug="whatsapp" size={26} />
+      </a>
+    )}
+    {config.web3formsKey && config.turnstileSiteKey && (
+      <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    )}
 
     <footer class="foot">
       <div class="wrap foot-inner">
